@@ -20,5 +20,7 @@
   Se seleccionaron el cálculo de descuento y los límites 0 %/100 %: 3 pruebas
   fallaron y 22 fueron omitidas porque `establecerDescuento` sigue pendiente.
   Código de salida: `1`.
-- **GREEN** — Pendiente.
+- **GREEN** — Se agregó el almacenamiento del porcentaje y el cálculo del
+  total descontado. Transcripción: [green-ciclo-2.txt](./green-ciclo-2.txt).
+  Las 3 pruebas seleccionadas pasaron (22 omitidas); código de salida: `0`.
 - **REFACTOR** — Pendiente.

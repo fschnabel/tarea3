@@ -1,8 +1,10 @@
 export class CarritoCompras {
   #productos;
+  #descuento;
 
   constructor() {
     this.#productos = [];
+    this.#descuento = 0;
   }
 
   agregarProducto(producto) {
@@ -17,8 +19,8 @@ export class CarritoCompras {
     throw new Error("Pendiente de implementar: eliminarProducto");
   }
 
-  establecerDescuento() {
-    throw new Error("Pendiente de implementar: establecerDescuento");
+  establecerDescuento(porcentaje) {
+    this.#descuento = porcentaje;
   }
 
   obtenerSubtotal() {
@@ -29,6 +31,7 @@ export class CarritoCompras {
   }
 
   obtenerTotal() {
-    return this.obtenerSubtotal();
+    const subtotal = this.obtenerSubtotal();
+    return subtotal - (subtotal * this.#descuento) / 100;
   }
 }
