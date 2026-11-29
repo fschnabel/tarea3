@@ -36,5 +36,8 @@
   precio, cantidad, descuento, ID y nombre. Transcripción completa:
   [red-ciclo-3.txt](./red-ciclo-3.txt). Fallaron 20 pruebas y 7 fueron
   omitidas; código de salida: `1`.
-- **GREEN** — Pendiente.
+- **GREEN** — Se implementaron actualización/eliminación, validación de
+  producto y validación de precio, cantidad y descuento. Transcripción:
+  [green-ciclo-3.txt](./green-ciclo-3.txt). Pasaron 20 pruebas y 7 fueron
+  omitidas; código de salida: `0`.
 - **REFACTOR** — Pendiente.
