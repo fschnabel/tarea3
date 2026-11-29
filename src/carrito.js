@@ -1,6 +1,10 @@
 export class CarritoCompras {
-  agregarProducto() {
-    throw new Error("Pendiente de implementar: agregarProducto");
+  constructor() {
+    this.productos = [];
+  }
+
+  agregarProducto(producto) {
+    this.productos.push(producto);
   }
 
   actualizarCantidad() {
@@ -16,10 +20,13 @@ export class CarritoCompras {
   }
 
   obtenerSubtotal() {
-    throw new Error("Pendiente de implementar: obtenerSubtotal");
+    return this.productos.reduce(
+      (subtotal, producto) => subtotal + producto.precio * producto.cantidad,
+      0,
+    );
   }
 
   obtenerTotal() {
-    throw new Error("Pendiente de implementar: obtenerTotal");
+    return this.obtenerSubtotal();
   }
 }
