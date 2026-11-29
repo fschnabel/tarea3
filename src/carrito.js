@@ -1,10 +1,12 @@
 export class CarritoCompras {
+  #productos;
+
   constructor() {
-    this.productos = [];
+    this.#productos = [];
   }
 
   agregarProducto(producto) {
-    this.productos.push(producto);
+    this.#productos.push(producto);
   }
 
   actualizarCantidad() {
@@ -20,7 +22,7 @@ export class CarritoCompras {
   }
 
   obtenerSubtotal() {
-    return this.productos.reduce(
+    return this.#productos.reduce(
       (subtotal, producto) => subtotal + producto.precio * producto.cantidad,
       0,
     );
