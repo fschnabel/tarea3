@@ -56,21 +56,22 @@ export class CarritoCompras {
     this.#productos.push({ id, nombre, precio, cantidad });
   }
 
-  actualizarCantidad(id, cantidad) {
-    validarCantidad(cantidad);
+  #buscarIndiceProducto(id) {
     const indice = this.#productos.findIndex((producto) => producto.id === id);
     if (indice === -1) {
       throw new RangeError(`No existe un producto con ID "${id}".`);
     }
+    return indice;
+  }
+
+  actualizarCantidad(id, cantidad) {
+    validarCantidad(cantidad);
+    const indice = this.#buscarIndiceProducto(id);
     this.#productos[indice] = { ...this.#productos[indice], cantidad };
   }
 
   eliminarProducto(id) {
-    const indice = this.#productos.findIndex((producto) => producto.id === id);
-    if (indice === -1) {
-      throw new RangeError(`No existe un producto con ID "${id}".`);
-    }
-    this.#productos.splice(indice, 1);
+    this.#productos.splice(this.#buscarIndiceProducto(id), 1);
   }
 
   establecerDescuento(porcentaje) {

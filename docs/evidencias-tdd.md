@@ -40,4 +40,14 @@
   producto y validación de precio, cantidad y descuento. Transcripción:
   [green-ciclo-3.txt](./green-ciclo-3.txt). Pasaron 20 pruebas y 7 fueron
   omitidas; código de salida: `0`.
-- **REFACTOR** — Pendiente.
+- **REFACTOR** — Se extrajo la búsqueda del índice del producto a un método
+  privado compartido por actualización y eliminación. La suite completa pasó:
+  27/27 pruebas; transcripción: [refactor-ciclo-3.txt](./refactor-ciclo-3.txt),
+  código de salida: `0`.
+
+## Reflexión B
+
+Al fallar las pruebas para operaciones sobre un ID inexistente, concreté que
+actualizar o eliminar debe lanzar `RangeError` claro y conservar el carrito,
+en vez de ignorar silenciosamente la operación. Añadí pruebas para ambos
+casos antes de implementar ese comportamiento.

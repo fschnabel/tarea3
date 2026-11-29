@@ -1,0 +1,14 @@
+Command: node node_modules/vitest/vitest.mjs run --reporter=dot
+
+
+ RUN  v4.1.12 C:/source/validacion software/tarea 3
+
+···························
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  23:12:04
+   Duration  365ms (transform 37ms, setup 0ms, import 91ms, tests 7ms, environment 0ms)
+
+
+Process exit code: 0
