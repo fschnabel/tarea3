@@ -39,6 +39,7 @@ acepta ambos extremos, 0 % y 100 %.
 | A-16 | RF-05 | Inválido | Precio `"10"` o cantidad `"2"` (cadenas) | `TypeError` con mensaje que identifica el campo no numérico. |
 | A-17 | RF-05 | Inválido | Descuento infinito | `RangeError` con mensaje que identifica el descuento. |
 | A-18 | RF-04, RF-05 | Inválido | Cambiar la cantidad existente a `0` | `RangeError`; cantidad y subtotal originales se conservan. |
+| A-19 | RF-04 | Inválido | Actualizar o eliminar un ID que no existe | `RangeError` con mensaje claro; el carrito no se modifica. |
 
 ## Reflexión A
 
@@ -49,6 +50,6 @@ descuento: 0 % es válido y 100 % produce un total exactamente cero.
 
 ## Estado TDD
 
-Los casos automatizados están en `tests/carrito.test.js`. La lógica de
-producción aún no está implementada; `src/carrito.js` solo expone el contrato
-para poder ejecutar las pruebas en rojo antes de la fase de implementación.
+Los 27 casos automatizados están en `tests/carrito.test.js`. La implementación
+pasó la suite completa tras tres ciclos RED–GREEN–REFACTOR; las transcripciones
+están registradas en `evidencias-tdd.md`.

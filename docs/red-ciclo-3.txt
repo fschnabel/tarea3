@@ -1,0 +1,193 @@
+Command: node node_modules/vitest/vitest.mjs run tests/carrito.test.js -t "actualiza la cantidad|elimina el producto|rechaza el precio|rechaza un precio|rechaza una cantidad|rechaza el descuento|rechaza descuentos|rechaza un producto|ID inexistente" --reporter=dot
+
+
+ RUN  v4.1.12 C:/source/validacion software/tarea 3
+
+-------xxxxxxxxxxxxxxxxxxxx
+
+ Test Files  1 failed (1)
+      Tests  20 failed | 7 skipped (27)
+   Start at  23:06:32
+   Duration  306ms (transform 27ms, setup 0ms, import 103ms, tests 15ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-04: actualiza la cantidad de un producto
+Error: Pendiente de implementar: actualizarCantidad
+ ❯ CarritoCompras.actualizarCantidad src/carrito.js:15:11
+     13|
+     14|   actualizarCantidad() {
+     15|     throw new Error("Pendiente de implementar: actualizarCantidad");
+       |           ^
+     16|   }
+     17|
+ ❯ tests/carrito.test.js:108:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-04: elimina el producto indicado
+Error: Pendiente de implementar: eliminarProducto
+ ❯ CarritoCompras.eliminarProducto src/carrito.js:19:11
+     17|
+     18|   eliminarProducto() {
+     19|     throw new Error("Pendiente de implementar: eliminarProducto");
+       |           ^
+     20|   }
+     21|
+ ❯ tests/carrito.test.js:128:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-04: rechaza actualizar un ID inexistente con error claro
+AssertionError: expected Error: Pendiente de implementar: actualiz… to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:145:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-04: rechaza eliminar un ID inexistente con error claro
+AssertionError: expected Error: Pendiente de implementar: eliminar… to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:145:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-05: rechaza el precio negativo con un error claro
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-05: rechaza el precio cero con un error claro
+AssertionError: expected undefined to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:155:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-05: rechaza un precio que no sea numérico
+AssertionError: expected undefined to be an instance of TypeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:161:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01, RF-05: rechaza una cantidad cero con un error claro
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01, RF-05: rechaza una cantidad negativa con un error claro
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01, RF-05: rechaza una cantidad decimal con un error claro
+AssertionError: expected undefined to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:181:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-05: rechaza una cantidad que no sea numérica
+AssertionError: expected undefined to be an instance of TypeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:197:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-04, RF-05: rechaza una cantidad inválida al actualizar
+AssertionError: expected Error: Pendiente de implementar: actualiz… to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:219:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-03, RF-05: rechaza el descuento negativo con un error claro
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-03, RF-05: rechaza el descuento superior a 100 % con un error claro
+AssertionError: expected undefined to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:233:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-05: rechaza descuentos que no sean números
+AssertionError: expected undefined to be an instance of TypeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:243:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-05: rechaza descuentos no finitos
+AssertionError: expected undefined to be an instance of RangeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:253:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01: rechaza un producto con ID ausente
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01: rechaza un producto con ID vacío
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01: rechaza un producto con nombre ausente
+ FAIL  tests/carrito.test.js > CarritoCompras > RF-01: rechaza un producto con nombre vacío
+AssertionError: expected undefined to be an instance of TypeError
+ ❯ expectError tests/carrito.test.js:12:18
+     10|   }
+     11|
+     12|   expect(thrown).toBeInstanceOf(ErrorType);
+       |                  ^
+     13|   expect(thrown.message).toMatch(messagePattern);
+     14| }
+ ❯ tests/carrito.test.js:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+
+Process exit code: 1
