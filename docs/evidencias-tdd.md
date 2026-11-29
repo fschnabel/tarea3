@@ -13,3 +13,12 @@
   (`#productos`). Las mismas 2 pruebas pasaron (23 omitidas); transcripción:
   [refactor-ciclo-1.txt](./refactor-ciclo-1.txt), código de salida: `0`.
 - **Commits** — Los realiza el estudiante tras revisar cada paso.
+
+## Ciclo 2: calcular descuentos y respetar sus límites
+
+- **RED** — Transcripción completa: [red-ciclo-2.txt](./red-ciclo-2.txt).
+  Se seleccionaron el cálculo de descuento y los límites 0 %/100 %: 3 pruebas
+  fallaron y 22 fueron omitidas porque `establecerDescuento` sigue pendiente.
+  Código de salida: `1`.
+- **GREEN** — Pendiente.
+- **REFACTOR** — Pendiente.
