@@ -1,0 +1,26 @@
+Command: npm run coverage -- --coverage.reporter=text
+
+
+ RUN  v4.1.12 C:/source/validacion software/tarea 3
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  23:25:08
+   Duration  341ms (transform 38ms, setup 0ms, import 118ms, tests 9ms, environment 0ms)
+
+ % Coverage report from v8
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 42/42 )
+Branches     : 100% ( 24/24 )
+Functions    : 100% ( 16/16 )
+Lines        : 100% ( 41/41 )
+================================================================================
+
+Process exit code: 0

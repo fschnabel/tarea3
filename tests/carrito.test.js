@@ -172,6 +172,25 @@ describe("CarritoCompras", () => {
   });
 
   it.each([
+    ["infinito", Infinity],
+    ["NaN", NaN],
+  ])("RF-05: rechaza un precio %s", (_caso, precio) => {
+    const carrito = new CarritoCompras();
+
+    expectError(
+      () =>
+        carrito.agregarProducto({
+          id: "p-1",
+          nombre: "Libro",
+          precio,
+          cantidad: 1,
+        }),
+      RangeError,
+      /precio/i,
+    );
+  });
+
+  it.each([
     ["cero", 0],
     ["negativa", -1],
     ["decimal", 1.5],
@@ -207,6 +226,25 @@ describe("CarritoCompras", () => {
     );
   });
 
+  it.each([
+    ["infinita", Infinity],
+    ["NaN", NaN],
+  ])("RF-05: rechaza una cantidad %s", (_caso, cantidad) => {
+    const carrito = new CarritoCompras();
+
+    expectError(
+      () =>
+        carrito.agregarProducto({
+          id: "p-1",
+          nombre: "Libro",
+          precio: 10,
+          cantidad,
+        }),
+      RangeError,
+      /cantidad/i,
+    );
+  });
+
   it("RF-04, RF-05: rechaza una cantidad inválida al actualizar", () => {
     const carrito = new CarritoCompras();
     carrito.agregarProducto({
@@ -219,6 +257,26 @@ describe("CarritoCompras", () => {
     expectError(
       () => carrito.actualizarCantidad("p-1", 0),
       RangeError,
+      /cantidad/i,
+    );
+    expect(carrito.obtenerSubtotal()).toBe(10);
+  });
+
+  it.each([
+    ["cadena", "2", TypeError],
+    ["fraccionaria", 1.5, RangeError],
+  ])("RF-04, RF-05: rechaza cantidad %s al actualizar", (_caso, cantidad, ErrorType) => {
+    const carrito = new CarritoCompras();
+    carrito.agregarProducto({
+      id: "p-1",
+      nombre: "Libro",
+      precio: 10,
+      cantidad: 1,
+    });
+
+    expectError(
+      () => carrito.actualizarCantidad("p-1", cantidad),
+      ErrorType,
       /cantidad/i,
     );
     expect(carrito.obtenerSubtotal()).toBe(10);
@@ -257,6 +315,16 @@ describe("CarritoCompras", () => {
     );
   });
 
+  it("RF-05: rechaza descuento NaN", () => {
+    const carrito = new CarritoCompras();
+
+    expectError(
+      () => carrito.establecerDescuento(NaN),
+      RangeError,
+      /descuento/i,
+    );
+  });
+
   it.each([
     ["ID ausente", { nombre: "Libro", precio: 10, cantidad: 1 }],
     ["ID vacío", { id: "", nombre: "Libro", precio: 10, cantidad: 1 }],
@@ -269,6 +337,32 @@ describe("CarritoCompras", () => {
       () => carrito.agregarProducto(producto),
       TypeError,
       /id|nombre/i,
+    );
+  });
+
+  it.each([
+    ["ID numérico", { id: 1, nombre: "Libro", precio: 10, cantidad: 1 }, /id/i],
+    ["nombre numérico", { id: "p-1", nombre: 2, precio: 10, cantidad: 1 }, /nombre/i],
+  ])("RF-01: rechaza un producto con %s", (_caso, producto, messagePattern) => {
+    const carrito = new CarritoCompras();
+
+    expectError(
+      () => carrito.agregarProducto(producto),
+      TypeError,
+      messagePattern,
+    );
+  });
+
+  it.each([
+    ["null", null],
+    ["una cadena", "producto"],
+  ])("RF-05: rechaza un producto que no sea objeto (%s)", (_caso, producto) => {
+    const carrito = new CarritoCompras();
+
+    expectError(
+      () => carrito.agregarProducto(producto),
+      TypeError,
+      /producto/i,
     );
   });
 });
