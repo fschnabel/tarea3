@@ -34,6 +34,19 @@ function validarDescuento(porcentaje) {
   }
 }
 
+function validarProducto(producto) {
+  if (typeof producto !== "object" || producto === null) {
+    throw new TypeError("El producto debe ser un objeto.");
+  }
+
+  const { id, nombre, precio, cantidad } = producto;
+  validarTextoRequerido(id, "ID");
+  validarTextoRequerido(nombre, "nombre");
+  validarPrecio(precio);
+  validarCantidad(cantidad);
+  return { id, nombre, precio, cantidad };
+}
+
 export class CarritoCompras {
   #productos;
   #descuento;
@@ -44,16 +57,7 @@ export class CarritoCompras {
   }
 
   agregarProducto(producto) {
-    if (typeof producto !== "object" || producto === null) {
-      throw new TypeError("El producto debe ser un objeto.");
-    }
-
-    const { id, nombre, precio, cantidad } = producto;
-    validarTextoRequerido(id, "ID");
-    validarTextoRequerido(nombre, "nombre");
-    validarPrecio(precio);
-    validarCantidad(cantidad);
-    this.#productos.push({ id, nombre, precio, cantidad });
+    this.#productos.push(validarProducto(producto));
   }
 
   #buscarIndiceProducto(id) {

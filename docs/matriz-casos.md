@@ -41,6 +41,20 @@ acepta ambos extremos, 0 % y 100 %.
 | A-18 | RF-04, RF-05 | Inválido | Cambiar la cantidad existente a `0` | `RangeError`; cantidad y subtotal originales se conservan. |
 | A-19 | RF-04 | Inválido | Actualizar o eliminar un ID que no existe | `RangeError` con mensaje claro; el carrito no se modifica. |
 
+## Casos negativos ampliados en Fase C
+
+| ID | Requisito | Entrada | Resultado esperado |
+|---|---|---|---|
+| C-01 | RF-05 | Producto `null` o cadena | `TypeError` indicando que el producto debe ser un objeto. |
+| C-02 | RF-01 | ID o nombre numérico | `TypeError` indicando el campo que debe ser texto. |
+| C-03 | RF-05 | Precio infinito o `NaN` | `RangeError` indicando que el precio debe ser finito. |
+| C-04 | RF-01, RF-05 | Cantidad infinita o `NaN` | `RangeError` indicando que la cantidad debe ser finita. |
+| C-05 | RF-04, RF-05 | Actualizar cantidad con cadena o fracción | `TypeError` o `RangeError`; cantidad anterior y subtotal se conservan. |
+| C-06 | RF-03, RF-05 | Descuento `NaN` | `RangeError` indicando que el descuento debe ser finito. |
+
+Estas pruebas negativas, junto con el resto de la suite, se ejecutan mediante
+`npm test` y `npm run coverage`.
+
 ## Reflexión A
 
 Al escribir las pruebas se aclaró que “cantidad positiva” significa una unidad

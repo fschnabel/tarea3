@@ -1,0 +1,28 @@
+Command: npm run coverage -- --coverage.reporter=text
+
+
+ RUN  v4.1.12 C:/source/validacion software/tarea 3
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  23:23:50
+   Duration  430ms (transform 106ms, setup 0ms, import 177ms, tests 8ms, environment 0ms)
+
+ % Coverage report from v8
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+All files   |   97.56 |    95.83 |     100 |    97.5 |                   
+ carrito.js |   97.56 |    95.83 |     100 |    97.5 | 48                
+------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.56% ( 40/41 )
+Branches     : 95.83% ( 23/24 )
+Functions    : 100% ( 15/15 )
+Lines        : 97.5% ( 39/40 )
+================================================================================
+
+Process exit code: 0
