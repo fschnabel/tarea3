@@ -23,4 +23,7 @@
 - **GREEN** — Se agregó el almacenamiento del porcentaje y el cálculo del
   total descontado. Transcripción: [green-ciclo-2.txt](./green-ciclo-2.txt).
   Las 3 pruebas seleccionadas pasaron (22 omitidas); código de salida: `0`.
-- **REFACTOR** — Pendiente.
+- **REFACTOR** — Se calculó la proporción restante del subtotal antes de
+  obtener el total. La misma selección mantuvo las 3 pruebas aprobadas
+  (22 omitidas); transcripción: [refactor-ciclo-2.txt](./refactor-ciclo-2.txt),
+  código de salida: `0`.

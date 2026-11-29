@@ -32,6 +32,7 @@ export class CarritoCompras {
 
   obtenerTotal() {
     const subtotal = this.obtenerSubtotal();
-    return subtotal - (subtotal * this.#descuento) / 100;
+    const proporcionRestante = (100 - this.#descuento) / 100;
+    return subtotal * proporcionRestante;
   }
 }
