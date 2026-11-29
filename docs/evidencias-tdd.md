@@ -27,3 +27,14 @@
   obtener el total. La misma selección mantuvo las 3 pruebas aprobadas
   (22 omitidas); transcripción: [refactor-ciclo-2.txt](./refactor-ciclo-2.txt),
   código de salida: `0`.
+
+## Ciclo 3: gestionar productos y validar entradas
+
+- **RED** — Se agregaron casos de ID inexistente para actualizar y eliminar;
+  ambos deben lanzar `RangeError` sin modificar el carrito. La ejecución
+  seleccionó esos casos junto con actualización/eliminación y validaciones de
+  precio, cantidad, descuento, ID y nombre. Transcripción completa:
+  [red-ciclo-3.txt](./red-ciclo-3.txt). Fallaron 20 pruebas y 7 fueron
+  omitidas; código de salida: `1`.
+- **GREEN** — Pendiente.
+- **REFACTOR** — Pendiente.

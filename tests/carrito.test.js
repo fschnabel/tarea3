@@ -131,6 +131,22 @@ describe("CarritoCompras", () => {
   });
 
   it.each([
+    ["actualizar", (carrito) => carrito.actualizarCantidad("missing", 2)],
+    ["eliminar", (carrito) => carrito.eliminarProducto("missing")],
+  ])("RF-04: rechaza %s un ID inexistente con error claro", (_accion, operation) => {
+    const carrito = new CarritoCompras();
+    carrito.agregarProducto({
+      id: "p-1",
+      nombre: "Libro",
+      precio: 10,
+      cantidad: 1,
+    });
+
+    expectError(() => operation(carrito), RangeError, /no existe/i);
+    expect(carrito.obtenerSubtotal()).toBe(10);
+  });
+
+  it.each([
     ["precio negativo", { id: "p-1", nombre: "Libro", precio: -1, cantidad: 1 }],
     ["precio cero", { id: "p-1", nombre: "Libro", precio: 0, cantidad: 1 }],
   ])("RF-05: rechaza el %s con un error claro", (_caso, producto) => {

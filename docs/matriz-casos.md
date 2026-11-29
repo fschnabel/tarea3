@@ -39,6 +39,7 @@ acepta ambos extremos, 0 % y 100 %.
 | A-16 | RF-05 | Inválido | Precio `"10"` o cantidad `"2"` (cadenas) | `TypeError` con mensaje que identifica el campo no numérico. |
 | A-17 | RF-05 | Inválido | Descuento infinito | `RangeError` con mensaje que identifica el descuento. |
 | A-18 | RF-04, RF-05 | Inválido | Cambiar la cantidad existente a `0` | `RangeError`; cantidad y subtotal originales se conservan. |
+| A-19 | RF-04 | Inválido | Actualizar o eliminar un ID que no existe | `RangeError` con mensaje claro; el carrito no se modifica. |
 
 ## Reflexión A
 
