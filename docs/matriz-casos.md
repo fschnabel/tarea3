@@ -64,6 +64,6 @@ descuento: 0 % es válido y 100 % produce un total exactamente cero.
 
 ## Estado TDD
 
-Los 27 casos automatizados están en `tests/carrito.test.js`. La implementación
+Los 38 casos automatizados están en `tests/carrito.test.js`. La implementación
 pasó la suite completa tras tres ciclos RED–GREEN–REFACTOR; las transcripciones
 están registradas en `evidencias-tdd.md`.
