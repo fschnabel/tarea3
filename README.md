@@ -1,13 +1,32 @@
 # Tarea 3: carrito de compras con TDD
 
-Proyecto Node.js para desarrollar un carrito de compras mediante el ciclo
-rojo–verde–refactor con Vitest.
+Proyecto Node.js que implementa un carrito de compras mediante pruebas
+automatizadas con Vitest.
 
 ## Requisitos
 
+- Git.
 - Node.js 20 o posterior y npm.
+- Conexión a Internet durante la instalación inicial.
 
-## Instalación y pruebas
+Comprueba las versiones instaladas:
+
+```bash
+node --version
+npm --version
+```
+
+## Instalación limpia y reproducción
+
+Clona el repositorio y entra en su carpeta:
+
+```bash
+git clone https://github.com/fschnabel/tarea3.git
+cd tarea3
+```
+
+Instala exactamente las dependencias guardadas en el archivo de bloqueo y
+ejecuta las pruebas:
 
 ```bash
 npm ci
@@ -15,19 +34,28 @@ npm test
 npm run coverage
 ```
 
-`npm run test:watch` inicia Vitest en modo de observación. La suite de Vitest
-verifica el contrato del carrito. `npm run coverage` ejecuta la misma suite y
-genera cobertura de líneas, funciones y ramas con el proveedor V8.
+Al finalizar, Vitest debe informar **38 pruebas aprobadas**. La cobertura
+actual es 100 % en líneas, funciones y ramas. `npm ci` puede volver a
+ejecutarse para recrear la instalación desde el archivo de bloqueo
+`package-lock.json`; `node_modules/` no forma parte del repositorio.
 
-El workflow de GitHub Actions ejecuta cobertura en cada `push` y
-`pull_request`. El análisis de ramas descubiertas y los límites de la métrica
-están en [`docs/cobertura.md`](./docs/cobertura.md).
+Para dejar Vitest observando cambios mientras desarrollas:
 
-## Estructura
+```bash
+npm run test:watch
+```
 
-- `src/carrito.js`: implementación del carrito y sus validaciones.
-- `tests/carrito.test.js`: pruebas del contrato y de los RF-01 a RF-05.
-- `docs/matriz-casos.md`: casos normales, de borde e inválidos y reflexión.
-- `docs/evidencias-tdd.md`: bitácora y transcripciones de los tres ciclos TDD.
-- `docs/cobertura.md`: análisis de cobertura y reflexión de la Fase C.
-- `.github/workflows/tests.yml`: ejecución de pruebas en GitHub Actions.
+## Integración continua
+
+GitHub Actions ejecuta `npm ci` y `npm run coverage` en cada `push` y
+`pull_request`. El workflow está en
+[`tests.yml`](./.github/workflows/tests.yml).
+
+## Archivos principales
+
+- `src/carrito.js`: carrito y validaciones.
+- `tests/carrito.test.js`: pruebas de RF-01 a RF-05 y casos negativos.
+- `docs/matriz-casos.md`: tabla de casos y decisiones aclaradas al probar.
+- `docs/evidencias-tdd.md`: resumen de los tres ciclos TDD.
+- `docs/cobertura.md`: explicación de la cobertura y reflexión C.
+- `docs/informe-fase-c.pdf`: informe completo de la actividad.
